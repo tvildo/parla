@@ -14,7 +14,7 @@ COPY src/engine/ src/engine/
 # only the bundle (vi_rs_*): the site's engine; per-plugin modules are for other hosts
 RUN for i in 0 1 2; do python3 build.py wasm --only $i --out /out/wasm; done
 
-FROM node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9 AS site
+FROM node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9 AS site
 RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 # the TypeScript compiler first (its own layer)
